@@ -203,20 +203,7 @@ function app() {
             <tbody>
               ${rowsHtml}
             </tbody>
-          </table>
-          <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: flex-start; font-size: 8px;">
-            <table style="border-collapse: collapse; border: 1px solid #94a3b8; font-weight: bold;">
-              <tr>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-transform: uppercase; background-color: #f8fafc; text-align: center;">Électricien</td>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-align: center;">Fabien COSTA</td>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-align: center;">06.63.98.53.38</td>
-              </tr>
-              <tr>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-transform: uppercase; background-color: #f8fafc; text-align: center;">Plombier</td>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-align: center;">William LAURENT</td>
-                <td style="border: 1px solid #94a3b8; padding: 2px 6px; text-align: center;">06.67.32.38.44</td>
-              </tr>
-            </table>
+          
             <div style="border: 1px solid #94a3b8; padding: 4px; background-color: white;">
               <div style="display: flex; align-items: center; margin-bottom: 2px;">
                 <span style="width: 10px; height: 10px; background-color: #f1f5f9; border: 1px solid #94a3b8; display: inline-block; margin-right: 6px;"></span>

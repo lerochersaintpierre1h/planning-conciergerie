@@ -96,6 +96,9 @@
       <button @click="tab = 'comptabilite'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'comptabilite' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 sm:px-4 py-2 text-sm font-medium flex items-center rounded-t-lg transition whitespace-nowrap">
         <i data-lucide="calculator" class="w-4 h-4 mr-2"></i> Comptabilité
       </button>
+      <button @click="tab = 'contact'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'contact' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 sm:px-4 py-2 text-sm font-medium flex items-center rounded-t-lg transition whitespace-nowrap">
+        <i data-lucide="phone" class="w-4 h-4 mr-2"></i>contacts
+      </button>
     </nav>
 
     <main class="max-w-7xl mx-auto p-3 sm:p-6 mt-2 w-full">
@@ -227,6 +230,42 @@
           <div class="bg-slate-200 border border-slate-300 p-4 sm:p-6 rounded-xl flex flex-col sm:flex-row justify-between items-center shadow-md w-full">
              <span class="font-black text-slate-800 uppercase text-base sm:text-lg mb-1 sm:mb-0">Reste à recevoir :</span>
              <span class="font-black text-xl sm:text-2xl" :class="comptaMetrics.resteARecevoir > 0 ? 'text-rose-600' : 'text-emerald-600'" x-text="formatCurrency(comptaMetrics.resteARecevoir)"></span>
+          </div>
+        </div>
+      </section>
+      <section x-show="tab === 'contact'" x-cloak>
+        <div class="bg-white rounded-xl shadow p-6 max-w-md mx-auto w-full">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-5 pb-2 border-b">Contacts</h2>
+
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase text-amber-700 tracking-wider">Électricien</p>
+                <p class="font-bold text-slate-900 text-base mt-0.5">Fabien COSTA</p>
+              </div>
+              <a href="tel:0663985338" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center shadow-sm transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5 mr-1.5"></i> 06.63.98.53.38
+              </a>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase text-sky-700 tracking-wider">Plombier</p>
+                <p class="font-bold text-slate-900 text-base mt-0.5">William LAURENT</p>
+              </div>
+              <a href="tel:0667323844" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center shadow-sm transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5 mr-1.5"></i> 06.67.32.38.44
+              </a>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase text-emerald-700 tracking-wider">Linge</p>
+                <p class="font-bold text-slate-900 text-base mt-0.5">SAM</p>
+              </div>
+              <a href="tel:0479592272" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center shadow-sm transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5 mr-1.5"></i> 04.79.59.22.72
+              </a>
+            </div>
           </div>
         </div>
       </section>
