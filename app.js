@@ -46,7 +46,7 @@ function app() {
     login() {
       this.loginError = '';
       firebase.auth().signInWithEmailAndPassword(this.loginEmail, this.loginPassword)
-        .catch((error) => { this.loginError = "Email ou mot de passe incorrect."; });
+        .catch(() => { this.loginError = "Email ou mot de passe incorrect."; });
     },
 
     logout() {
@@ -61,10 +61,12 @@ function app() {
     loadFirebaseData() {
       db.collection("locations").doc("rocher1H").onSnapshot((doc) => {
         if (doc.exists) {
-          if (doc.data().donnees) this.donnees = doc.data().donnees;
-          if (doc.data().donneesParAnnee) this.donneesParAnnee = doc.data().donneesParAnnee;
-          if (doc.data().comptaData) this.comptaData = doc.data().comptaData; 
+          const data = doc.data();
+          if (data.donnees) this.donnees = data.donnees;
+          if (data.donneesParAnnee) this.donneesParAnnee = data.donneesParAnnee;
+          if (data.comptaData) this.comptaData = data.comptaData;
           this.renderCalendar();
+          this.$nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
         }
       });
 
@@ -73,6 +75,7 @@ function app() {
         snapshot.forEach((doc) => resas.push(doc.data()));
         this.reservations = resas;
         this.renderCalendar();
+        this.$nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
       });
     },
 
@@ -121,7 +124,9 @@ function app() {
       };
     },
 
-    formatCurrency(val) { return (Number(val) || 0).toFixed(2) + ' €'; },
+   formatCurrency(val) {
+      return (Number(val) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+    },
     formatDate(dStr) { return !dStr ? '' : `${dStr.split('-')[2]}/${dStr.split('-')[1]}/${dStr.split('-')[0]}`; },
     calcNights(start, end) { return (!start || !end) ? 0 : Math.max(0, Math.round((new Date(end.split('-')[0], end.split('-')[1] - 1, end.split('-')[2]) - new Date(start.split('-')[0], start.split('-')[1] - 1, start.split('-')[2])) / (1000 * 60 * 60 * 24))); },
 
@@ -203,7 +208,9 @@ function app() {
             <tbody>
               ${rowsHtml}
             </tbody>
-          
+          </table>
+
+          <div style="margin-top: 8px; display: flex; justify-content: flex-end; font-size: 8px;">
             <div style="border: 1px solid #94a3b8; padding: 4px; background-color: white;">
               <div style="display: flex; align-items: center; margin-bottom: 2px;">
                 <span style="width: 10px; height: 10px; background-color: #f1f5f9; border: 1px solid #94a3b8; display: inline-block; margin-right: 6px;"></span>
@@ -373,6 +380,7 @@ function app() {
       if (res) {
         this.selectedRes = res;
         this.showModalClient = true;
+        this.$nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
       }
     },
 
