@@ -130,7 +130,7 @@ function app() {
     formatDate(dStr) { return !dStr ? '' : `${dStr.split('-')[2]}/${dStr.split('-')[1]}/${dStr.split('-')[0]}`; },
     calcNights(start, end) { return (!start || !end) ? 0 : Math.max(0, Math.round((new Date(end.split('-')[0], end.split('-')[1] - 1, end.split('-')[2]) - new Date(start.split('-')[0], start.split('-')[1] - 1, start.split('-')[2])) / (1000 * 60 * 60 * 24))); },
 
-    // --- EXPORT PDF INSTANTANÉ AVEC TEXTE CENTRÉ ---
+   // --- EXPORT PDF INSTANTANÉ PLEINE PAGE A4 ---
     printPlanning() {
       const yr = String(this.currentYear);
       const currentD = (this.donneesParAnnee && this.donneesParAnnee[yr]) ? this.donneesParAnnee[yr] : this.donnees;
@@ -138,20 +138,26 @@ function app() {
       const fileName = `Planning-Conciergerie-${nomC}-${this.currentYear}`;
 
       const rows = this.getPlanningConciergerieData();
+      const rowCount = Math.max(rows.length, 1);
+
+      // Répartition exacte sur 210 mm de tableau (pour 200 mm utiles en A4 paysage)
+      const rowH = +(210 / rowCount).toFixed(2);
+      const fontSize = Math.max(5.5, Math.min(9.5, +(rowH * 2.9).toFixed(1)));
+
       let rowsHtml = '';
 
       const getOptionStyle = (val) => {
-        if (val === 'Oui') return 'color: #047857; font-weight: bold; font-size: 9px;';
-        if (val === 'Non') return 'color: #000000; font-weight: normal; font-size: 7.5px;';
-        return 'color: #64748b; font-weight: normal; font-size: 8px;';
+        if (val === 'Oui') return 'color: #047857; font-weight: bold; font-size: 1em;';
+        if (val === 'Non') return 'color: #000000; font-weight: normal; font-size: 0.85em;';
+        return 'color: #64748b; font-weight: normal; font-size: 0.9em;';
       };
-      
+
       rows.forEach(r => {
         const bgStyle = !r.res ? 'background-color: #ffffff;' : (r.isNonStandard ? 'background-color: #cbd5e1;' : 'background-color: #f1f5f9;');
-        const clientName = r.res ? `${r.res.nom} ${r.res.prenom || ''}` : '-';
+        const clientName = r.res ? `${r.res.nom} ${r.res.prenom || ''}`.trim() : '-';
         const tel = r.res ? (r.res.telephone || '') : '';
         const pays = r.res ? (r.res.pays || '') : '';
-        
+
         const kit = r.kitBebe || '-';
         const remise = r.remiseCle || '-';
         const menage = r.menage || '-';
@@ -159,15 +165,15 @@ function app() {
 
         rowsHtml += `
           <tr style="${bgStyle}">
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; font-weight: bold; text-align: center; white-space: nowrap;">${r.periodeAffichee}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center; font-weight: bold;">${r.nbNuits}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; font-weight: 600; text-align: center;">${clientName}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center;">${tel}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center;">${pays}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center; text-transform: uppercase; ${getOptionStyle(kit)}">${kit}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center; text-transform: uppercase; ${getOptionStyle(remise)}">${remise}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center; text-transform: uppercase; ${getOptionStyle(menage)}">${menage}</td>
-            <td style="border: 1px solid #94a3b8; padding: 2px 4px; text-align: center; text-transform: uppercase; ${getOptionStyle(linge)}">${linge}</td>
+            <td style="font-weight: bold;">${r.periodeAffichee}</td>
+            <td style="font-weight: bold;">${r.nbNuits}</td>
+            <td style="font-weight: 600;">${clientName}</td>
+            <td>${tel}</td>
+            <td>${pays}</td>
+            <td style="text-transform: uppercase; ${getOptionStyle(kit)}">${kit}</td>
+            <td style="text-transform: uppercase; ${getOptionStyle(remise)}">${remise}</td>
+            <td style="text-transform: uppercase; ${getOptionStyle(menage)}">${menage}</td>
+            <td style="text-transform: uppercase; ${getOptionStyle(linge)}">${linge}</td>
           </tr>
         `;
       });
@@ -179,30 +185,62 @@ function app() {
           <meta charset="UTF-8">
           <title>${fileName}</title>
           <style>
-            @page { size: landscape; margin: 5mm; }
-            body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; background: white; color: black; }
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            table th, table td { text-align: center !important; }
+            @page { size: A4 landscape; margin: 10mm; }
+            html, body {
+              font-family: system-ui, -apple-system, sans-serif;
+              margin: 0;
+              padding: 0;
+              background: white;
+              color: black;
+            }
+            * {
+              box-sizing: border-box;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: ${fontSize}px;
+              line-height: 1;
+              text-align: center;
+            }
+            table th {
+              border: 1px solid #94a3b8;
+              height: 6mm;
+              padding: 0 4px;
+              vertical-align: middle;
+              text-align: center !important;
+              white-space: nowrap;
+            }
+            table td {
+              border: 1px solid #94a3b8;
+              height: ${rowH}mm;
+              padding: 0 4px;
+              vertical-align: middle;
+              text-align: center !important;
+              white-space: nowrap;
+            }
           </style>
         </head>
         <body>
-          <div style="background-color: #0f172a; color: white; text-align: center; padding: 8px; border-radius: 6px; margin-bottom: 8px;">
+          <div style="background-color: #0f172a; color: white; height: 7mm; display: flex; align-items: center; justify-content: center; border-radius: 5px; margin-bottom: 2mm;">
             <h1 style="font-size: 11px; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 1px;">
               CALENDRIER ROCHER SAINT PIERRE 1H - ${nomC.toUpperCase()} - ${this.currentYear}
             </h1>
           </div>
-          <table style="width: 100%; border-collapse: collapse; font-size: 9px; text-align: center;">
+          <table>
             <thead>
               <tr style="background-color: #1e293b; color: white; text-transform: uppercase; font-size: 9px;">
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Période</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Nuits</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Client</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Téléphone</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Pays</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Kit Bébé</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Remise Clé</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Ménage</th>
-                <th style="border: 1px solid #94a3b8; padding: 4px; text-align: center;">Linge</th>
+                <th>Période</th>
+                <th>Nuits</th>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Pays</th>
+                <th>Kit Bébé</th>
+                <th>Remise Clé</th>
+                <th>Ménage</th>
+                <th>Linge</th>
               </tr>
             </thead>
             <tbody>
@@ -210,14 +248,14 @@ function app() {
             </tbody>
           </table>
 
-          <div style="margin-top: 8px; display: flex; justify-content: flex-end; font-size: 8px;">
-            <div style="border: 1px solid #94a3b8; padding: 4px; background-color: white;">
-              <div style="display: flex; align-items: center; margin-bottom: 2px;">
-                <span style="width: 10px; height: 10px; background-color: #f1f5f9; border: 1px solid #94a3b8; display: inline-block; margin-right: 6px;"></span>
+          <div style="margin-top: 2mm; height: 5mm; display: flex; justify-content: flex-end; align-items: center; font-size: 8px;">
+            <div style="border: 1px solid #94a3b8; padding: 2px 8px; background-color: white; display: flex; align-items: center; gap: 14px;">
+              <div style="display: flex; align-items: center;">
+                <span style="width: 9px; height: 9px; background-color: #f1f5f9; border: 1px solid #94a3b8; display: inline-block; margin-right: 4px;"></span>
                 <span style="font-weight: bold;">Semaine classique (samedi / samedi)</span>
               </div>
               <div style="display: flex; align-items: center;">
-                <span style="width: 10px; height: 10px; background-color: #cbd5e1; border: 1px solid #94a3b8; display: inline-block; margin-right: 6px;"></span>
+                <span style="width: 9px; height: 9px; background-color: #cbd5e1; border: 1px solid #94a3b8; display: inline-block; margin-right: 4px;"></span>
                 <span style="font-weight: bold;">Court séjour / Date atypique</span>
               </div>
             </div>
@@ -248,6 +286,14 @@ function app() {
         iframe.contentWindow.focus();
         iframe.contentWindow.print();
       }, 50);
+    },
+
+get currentReservation() {
+      const now = new Date();
+      const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return [...this.reservations]
+        .filter(r => r.dateDebut && r.dateFin && r.dateDebut < todayISO && r.dateFin >= todayISO)
+        .sort((a, b) => a.dateDebut.localeCompare(b.dateDebut))[0] || null;
     },
 
     get nextReservation() {
