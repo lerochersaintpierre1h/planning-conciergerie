@@ -87,16 +87,10 @@
       </div>
 
       <nav class="grid grid-cols-2 gap-1.5 sm:gap-2 border-t border-slate-800 pt-2 mt-2">
-        <!-- Ligne 1, gauche : Calendrier -->
-        <button @click="tab = 'calendrier'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'calendrier' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
+        <!-- Ligne 1 : Calendrier (seul sur toute la largeur) -->
+        <button @click="tab = 'calendrier'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'calendrier' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="col-span-2 px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
           <i data-lucide="calendar" class="w-4 h-4 mr-2 shrink-0"></i>
           <span>Calendrier</span>
-        </button>
-
-        <!-- Ligne 1, droite : Contact -->
-        <button @click="tab = 'contact'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'contact' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
-          <i data-lucide="phone" class="w-4 h-4 mr-2 shrink-0"></i>
-          <span>Contact</span>
         </button>
 
         <!-- Ligne 2, gauche : Réservation en cours -->
@@ -111,10 +105,16 @@
           <span class="leading-tight text-left">Prochaine<br>réservation</span>
         </button>
 
-        <!-- Ligne 3 : Comptabilité -->
-        <button @click="tab = 'comptabilite'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'comptabilite' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="col-span-2 px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
+        <!-- Ligne 3, gauche : Comptabilité -->
+        <button @click="tab = 'comptabilite'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'comptabilite' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
           <i data-lucide="calculator" class="w-4 h-4 mr-2 shrink-0"></i>
           <span>Comptabilité</span>
+        </button>
+
+        <!-- Ligne 3, droite : Contact -->
+        <button @click="tab = 'contact'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" :class="tab === 'contact' ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400' : 'text-slate-400 hover:text-white'" class="px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center justify-center rounded-t transition">
+          <i data-lucide="phone" class="w-4 h-4 mr-2 shrink-0"></i>
+          <span>Contact</span>
         </button>
       </nav>
     </header>
